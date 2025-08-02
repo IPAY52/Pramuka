@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Website Pramuka - By Ipay</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 50px;
+      font-size: 36px;
+    }
+
+    .container {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .menu, .submenu, .content {
+      display: none;
+    }
+
+    .button {
+      background-color: #1e1e1e;
+      color: white;
+      padding: 15px 30px;
+      margin: 10px;
+      border: 2px solid #00ffff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      width: 80%;
+      max-width: 400px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .button:hover {
+      background-color: #00ffff;
+      color: #000;
+      transform: scale(1.05);
+    }
+
+    .nav-buttons {
+      margin-top: 30px;
+    }
+
+    .show {
+      display: flex !important;
+    }
+
+    .back-button {
+      margin-top: 20px;
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="home" class="container show">
+    <h1>Website Pramuka<br>By Ipay</h1>
+    <button class="button" onclick="showMenu()">Masuk</button>
+  </div>
+
+  <div id="menu" class="container menu">
+    <h1>Menu Fitur</h1>
+    <button class="button" onclick="showContent('sejarah')">1. Sejarah Pramuka</button>
+    <button class="button" onclick="showContent('pendiri')">2. Pendiri Pramuka</button>
+    <button class="button" onclick="showContent('dasadarma')">3. Dasa Darma</button>
+    <button class="button" onclick="showContent('trisatya')">4. Tri Satya</button>
+    <button class="button" onclick="showContent('talitemali')">5. Tali Temali</button>
+    <button class="button" onclick="showSubmenu()">6. Sandi Pramuka</button>
+  </div>
+
+  <div id="submenu" class="container submenu">
+    <h1>Macam-macam Sandi</h1>
+    <button class="button" onclick="showSandi('kotak')">1. Sandi Kotak</button>
+    <button class="button" onclick="showSandi('morse')">2. Sandi Morse</button>
+    <button class="button" onclick="showSandi('angka')">3. Sandi Angka</button>
+    <button class="button" onclick="showSandi('rumput')">4. Sandi Rumput</button>
+    <button class="button" onclick="showSandi('semaphore')">5. Sandi Semaphore</button>
+    <button class="button back-button" onclick="showMenu()">↩ Kembali ke Menu</button>
+  </div>
+
+  <div id="content" class="container content">
+    <h1 id="content-title"></h1>
+    <p id="content-body" style="white-space: pre-line; max-width: 800px; text-align: left;"></p>
+    <div class="nav-buttons">
+      <button class="button" onclick="prevSandi()">⇠ Sebelumnya</button>
+      <button class="button" onclick="nextSandi()">⇢ Berikutnya</button>
+    </div>
+    <button class="button back-button" onclick="showSubmenu()">↩ Kembali ke Daftar Sandi</button>
+  </div>
+
+  <script>
+    function hideAll() {
+      document.querySelectorAll('.container').forEach(c => c.classList.remove('show'));
+    }
+
+    function showMenu() {
+      hideAll();
+      document.getElementById('menu').classList.add('show');
+    }
+
+    function showSubmenu() {
+      hideAll();
+      document.getElementById('submenu').classList.add('show');
+    }
+
+    function showContent(id) {
+      alert("Fitur '" + id + "' masih dalam pengembangan.");
+    }
+
+    const sandiData = [
+      {
+        id: 'kotak',
+        title: 'Sandi Kotak',
+        body: `Sandi Kotak adalah salah satu jenis sandi yang digunakan dalam kegiatan Pramuka. Sandi ini menggunakan sistem koordinat baris dan kolom dalam sebuah kotak 5×5 untuk menyandikan huruf-huruf.
+
+Contoh:
+  1 2 3 4 5
+1 A B C D E
+2 F G H I J
+3 K L M N O
+4 P Q R S T
+5 U V W X Y
+
+Jika menyandikan "PRAMUKA":
+P = 41, R = 43, A = 11, M = 33, U = 51, K = 31, A = 11
+→ Kode: 41 43 11 33 51 31 11`
+      },
+      {
+        id: 'morse',
+        title: 'Sandi Morse',
+        body: `Sandi Morse adalah sistem pengkodean pesan menggunakan titik (•) dan garis (–).
+
+Contoh Huruf:
+A: •–, B: –•••, C: –•–•, D: –••, E: •
+
+Contoh Angka:
+1: •––––, 2: ••–––, ..., 9: ––––•
+
+Contoh "HELLO":
+H: ••••, E: •, L: •–••, O: –––
+→ Kode: •••• • •–•• •–•• –––`
+      },
+      {
+        id: 'angka',
+        title: 'Sandi Angka',
+        body: `Sandi Angka menggantikan huruf dengan angka:
+A=1, B=2, ..., Z=26
+
+Contoh "PRAMUKA":
+P = 16, R = 18, A = 1, M = 13, U = 21, K = 11, A = 1
+→ Kode: 16 18 1 13 21 11 1`
+      },
+      {
+        id: 'rumput',
+        title: 'Sandi Rumput',
+        body: 'Sandi Rumput menggunakan garis-garis menyerupai rumput untuk menyandikan huruf.\n\n(Masukkan penjelasan lengkap di sini...)'
+      },
+      {
+        id: 'semaphore',
+        title: 'Sandi Semaphore',
+        body: 'Sandi Semaphore menggunakan dua bendera yang diarahkan dalam berbagai posisi untuk mewakili huruf.\n\n(Masukkan penjelasan lengkap di sini...)'
+      }
+    ];
+
+    let currentSandi = 0;
+
+    function showSandi(id) {
+      const index = sandiData.findIndex(s => s.id === id);
+      if (index !== -1) {
+        currentSandi = index;
+        renderSandi();
+      }
+    }
+
+    function renderSandi() {
+      hideAll();
+      const sandi = sandiData[currentSandi];
+      document.getElementById('content-title').innerText = sandi.title;
+      document.getElementById('content-body').innerText = sandi.body;
+      document.getElementById('content').classList.add('show');
+    }
+
+    function nextSandi() {
+      currentSandi = (currentSandi + 1) % sandiData.length;
+      renderSandi();
+    }
+
+    function prevSandi() {
+      currentSandi = (currentSandi - 1 + sandiData.length) % sandiData.length;
+      renderSandi();
+    }
+  </script>
+
+</body>
+</html>
